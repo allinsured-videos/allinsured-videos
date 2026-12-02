@@ -338,7 +338,7 @@ const Video: React.FC = () => {
   const seg = CORTES.filter((c) => t >= c).length - 1;
   const zoom = seg % 2 === 1 ? 1.07 : 1;
   return (
-    <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 38%" }}>
+    <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 38%", filter: "grayscale(1) contrast(1.12) brightness(1.02)" }}>
       <OffthreadVideo src={staticFile("semana2/S3-julio-cortado.mp4")} />
     </AbsoluteFill>
   );
