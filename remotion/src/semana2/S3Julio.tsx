@@ -338,9 +338,32 @@ const Video: React.FC = () => {
   const seg = CORTES.filter((c) => t >= c).length - 1;
   const zoom = seg % 2 === 1 ? 1.07 : 1;
   return (
-    <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 38%", filter: "grayscale(1) contrast(1.12) brightness(1.02)" }}>
+    <AbsoluteFill style={{ transform: `translateY(150px) scale(${zoom})`, transformOrigin: "50% 38%", filter: "grayscale(1) contrast(1.12) brightness(1.02)" }}>
       <OffthreadVideo src={staticFile("semana2/S3-julio-cortado.mp4")} />
     </AbsoluteFill>
+  );
+};
+
+/* ---------- véu no topo: desfoca e escurece o alto da cabeça ---------- */
+const VEU = 880;
+const Veu: React.FC = () => {
+  const mask =
+    "linear-gradient(to bottom, black 0%, black 60%, rgba(0,0,0,0.85) 70%, rgba(0,0,0,0.55) 80%, rgba(0,0,0,0.2) 90%, transparent 100%)";
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 0,
+        left: 0,
+        right: 0,
+        height: VEU,
+        backdropFilter: "blur(22px)",
+        WebkitBackdropFilter: "blur(22px)",
+        background: "rgba(20,22,45,0.93)",
+        maskImage: mask,
+        WebkitMaskImage: mask,
+      }}
+    />
   );
 };
 
@@ -351,6 +374,7 @@ export const S3Julio: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: NAVY_DARK, fontFamily: FONT, color: WHITE }}>
       <Video />
+      <Veu />
       <Bug />
       {cenas.map((C, i) => (
         <Sequence
